@@ -1,0 +1,48 @@
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: argocd-server-transport
+  namespace: argocd
+spec:
+  insecureSkipVerify: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: argocd-ingress-route-https
+  namespace: argocd
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`{{ .Values.host }}`)
+      priority: 10
+      services:
+        - name: {{ .Values.serviceName }}
+          port: {{ .Values.servicePort }}
+          scheme: https
+          serversTransport: argocd-server-transport
+  tls:
+    secretName: {{ .Values.certificateName }}
+    domains:
+      - main: {{ .Values.host }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.certificateName }}
+  namespace: argocd
+spec:
+  isCA: false
+  dnsNames:
+    - "{{ .Values.host }}"
+  secretName: {{ .Values.certificateName }}
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: {{ .Values.clusterIssuerName }}
+    kind: ClusterIssuer
+    group: cert-manager.io
+

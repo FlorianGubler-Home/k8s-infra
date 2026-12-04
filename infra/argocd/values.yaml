@@ -1,0 +1,6 @@
+host: argocd.local.floriangubler.ch
+serviceName: argocd-server
+servicePort: 443
+certificateName: argocd-certificate
+clusterIssuerName: letsencrypt-cluster-issuer
+

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: argocd
+description: A Helm chart for ArgoCD ingress exposure via Traefik
+type: application
+version: 0.1.0
+
