@@ -37,3 +37,5 @@ kube-prometheus-stack:
       enabled: false
     serviceMonitor:
       selfMonitor: false
+    tls:
+      enabled: false
