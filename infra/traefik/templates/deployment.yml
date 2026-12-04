@@ -18,7 +18,7 @@ spec:
       serviceAccountName: traefik-ingress-controller
       containers:
         - name: traefik
-          image: traefik:v2.11
+          image: traefik:v2.11.24
           args:
             - --log.level=DEBUG
             - --api
@@ -29,7 +29,6 @@ spec:
             - --entrypoints.tcpep.address=:8000
             - --entrypoints.udpep.address=:9000/udp
             - --providers.kubernetescrd
-            - #--serversTransport.insecureSkipVerify=true
             - --providers.kubernetescrd.allowCrossNamespace=true
           ports:
             - name: web
