@@ -4,6 +4,7 @@ metadata:
   name: traefik
 spec:
   type: LoadBalancer
+  loadBalancerIP: {{ .Values.loadBalancerIP | quote }}
   selector:
     app: traefik
   ports:

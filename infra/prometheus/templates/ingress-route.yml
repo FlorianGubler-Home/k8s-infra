@@ -7,7 +7,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`prometheus.local.floriangubler.ch`)
+      match: Host(`{{ .Values.host }}`)
       priority: 10
       services:
         - name: prometheus-operated
@@ -15,7 +15,7 @@ spec:
   tls:
     secretName: prometheus-certificate
     domains:
-      - main: prometheus.local.floriangubler.ch
+      - main: {{ .Values.host }}
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -25,8 +25,8 @@ metadata:
 spec:
   isCA: false
   dnsNames:
-    - "prometheus.local.floriangubler.ch"
-    - "*.prometheus.local.floriangubler.ch"
+    - {{ .Values.host | quote }}
+    - {{ printf "*.%s" .Values.host | quote }}
   secretName: prometheus-certificate
   privateKey:
     algorithm: ECDSA

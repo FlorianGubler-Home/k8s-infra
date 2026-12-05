@@ -2,3 +2,12 @@ cert-manager:
   crds:
     enabled: true
     keep: true
+  dns01RecursiveNameservers: "10.30.0.12:53"
+  dns01RecursiveNameserversOnly: true
+  extraEnv:
+    - name: HTTP_PROXY
+      value: "http://proxy-001.local.floriangubler.ch:3128"
+    - name: HTTPS_PROXY
+      value: "http://proxy-001.local.floriangubler.ch:3128"
+    - name: NO_PROXY
+      value: "localhost,127.0.0.1,::1,10.96.0.0/12,172.16.0.0/16,10.10.0.0/24,10.20.0.0/24,10.30.0.0/24,.svc,.cluster.local,.local.floriangubler.ch"

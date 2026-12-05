@@ -7,7 +7,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`grafana.local.floriangubler.ch`)
+      match: Host(`{{ .Values.host }}`)
       priority: 10
       services:
         - name: grafana
@@ -15,7 +15,7 @@ spec:
   tls:
     secretName: grafana-certificate
     domains:
-      - main: grafana.local.floriangubler.ch
+      - main: {{ .Values.host }}
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -25,7 +25,7 @@ metadata:
 spec:
   isCA: false
   dnsNames:
-    - "grafana.local.floriangubler.ch"
+    - {{ .Values.host | quote }}
   secretName: grafana-certificate
   privateKey:
     algorithm: ECDSA
