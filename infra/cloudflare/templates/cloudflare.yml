@@ -34,7 +34,7 @@ spec:
           args:
             - --token
             - "$(cloudflare_tunnel_token)"
-          image: cloudflare/cloudflared:2025.4.0-arm64
+          image: cloudflare/cloudflared:2025.4.0-amd64
           imagePullPolicy: IfNotPresent
           name: cloudflared
           livenessProbe:
