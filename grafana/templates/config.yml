@@ -48,6 +48,8 @@ spec:
               value: "false"
             - name: GF_PLUGINS_PREINSTALL_AUTO_UPDATE
               value: "false"
+            - name: GF_PLUGINS_PREINSTALL_DISABLED
+              value: "true"
           readinessProbe:
             failureThreshold: 3
             httpGet:
