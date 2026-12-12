@@ -1,0 +1,33 @@
+{{- if .Values.nas.enabled }}
+{{- $nas := .Values.nas }}
+{{- $host := required "nas.host must be set when NAS volumes are enabled" $nas.host }}
+{{- $namespace := required "nas.namespace must be set" $nas.namespace }}
+{{- $secretName := required "nas.secretName must be set" $nas.secretName }}
+{{- range $nas.shares }}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ .name | quote }}
+spec:
+  capacity:
+    storage: {{ .size | quote }}
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    name: {{ .name | quote }}
+    namespace: {{ $namespace | quote }}
+  mountOptions:
+    {{- toYaml $nas.mountOptions | nindent 4 }}
+  csi:
+    driver: smb.csi.k8s.io
+    volumeHandle: {{ printf "pi-%s" .name | quote }}
+    volumeAttributes:
+      source: {{ printf "//%s/%s" $host .share | quote }}
+    nodeStageSecretRef:
+      name: {{ $secretName | quote }}
+      namespace: {{ $namespace | quote }}
+{{- end }}
+{{- end }}
