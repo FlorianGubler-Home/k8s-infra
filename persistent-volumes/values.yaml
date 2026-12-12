@@ -8,3 +8,4 @@ nas:
     - gid=1000
     - file_mode=0660
     - dir_mode=0770
+    - nobrl
