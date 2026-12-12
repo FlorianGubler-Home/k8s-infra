@@ -2,7 +2,6 @@
 {{- $nas := .Values.nas }}
 {{- $host := required "nas.host must be set when NAS volumes are enabled" $nas.host }}
 {{- $namespace := required "nas.namespace must be set" $nas.namespace }}
-{{- $secretName := required "nas.secretName must be set" $nas.secretName }}
 {{- range $nas.shares }}
 ---
 apiVersion: v1
@@ -27,7 +26,7 @@ spec:
     volumeAttributes:
       source: {{ printf "//%s/%s" $host .share | quote }}
     nodeStageSecretRef:
-      name: {{ $secretName | quote }}
+      name: nas-credentials
       namespace: {{ $namespace | quote }}
 {{- end }}
 {{- end }}
