@@ -18,7 +18,9 @@ spec:
               key: apikey
         selector:
           dnsZones:
-            - {{ .Values.dnsZone }}
+            {{- range .Values.dnsZones }}
+            - {{ . | quote }}
+            {{- end }}
 ---
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer

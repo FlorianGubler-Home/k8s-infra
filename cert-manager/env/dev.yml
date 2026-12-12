@@ -1,1 +1,3 @@
-dnsZone: dev.floriangubler.ch
+dnsZones:
+  - dev.floriangubler.ch
+  - dev.local.floriangubler.ch
