@@ -3,5 +3,6 @@ nas:
   encryptedPassword: "AgAK/JD6/vJYWSSYlsLhSCSYxfXPXUOnPADZ9rxBmsoO/dTNkzf//t1A/kVUzeXk9b3J+R0jG181d5NH0rsKBj34hNxU3N+YHDwCJsZFmf2pfngPF9UK/pyyVt7uvP2eY7lJNaSHnV0IA3ZehPRZB/SREnt+Tydve5wyS7hdrSCi94tC6fLgomq4Y0RUNTi4mhgF3QwT+fDPsfXkYBafsYCrKcaHP/la/V/1a+zHmpn2B/51R5asdZdz4bhsoSLP2z5iPeGpETGzmmdaJwHuCHCXaHRfyA9BaMecCc2tuXIybX+X7PAUDhFWX59wRaPkFv984KRAOKBvH8ltu90qas5W/2eTsK+VXLFzXTaP2oDESb1SugaJeBmg1K74menZA88AIAUO4CW+5o8AFui6iDlmnvEI77vZeRlT3iPFxk82sezBKG1VcczvKTEPwqPxoYGpXh6lwBHj1cC6rf/dOVOGxV/te/kqxaHLYBSJCtvrmwjSrAWaYFbbswZMQa6n1xrSawXacCgTy0NjhSIjx8CkRyq9zwZxSlAi3R2dKtIvdHSNuHOGEUn7Y5y9Ff6W/88MwpWavcwxJX0WDRanFhdF4Tjgd0vxhg9VbfqQQxmTida86YUjVujwa5FHTJipCShh0RezetCvmEY/vskzY4N4Hbi1TRR3G90fYgxAK40z/kKhaP1EfElcGAPsKjDksVnjWoVLJOBwX2e0h5FFDziyNEsn8w=="
   shares:
     - name: nas-001
+      storageClassName: nas-smb
       share: Drive1
       size: 7Gi

@@ -1,7 +1,6 @@
 nas:
   enabled: true
   host: "nas-001.local.floriangubler.ch"
-  namespace: default
   mountOptions:
     - vers=3.0
     - uid=1000
