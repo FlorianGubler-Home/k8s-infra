@@ -1,6 +1,7 @@
 nas:
   enabled: true
   host: "nas-001.local.floriangubler.ch"
+  storageClassName: nas-smb
   mountOptions:
     - vers=3.0
     - uid=1000
