@@ -30,6 +30,7 @@ spec:
         fsGroup: 472
         supplementalGroups:
           - 0
+          - 1000
       containers:
         - name: grafana
           image: docker.io/grafana/grafana:latest
