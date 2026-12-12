@@ -1,12 +1,13 @@
 {{- if .Values.nas.enabled }}
 {{- $nas := .Values.nas }}
 {{- $host := required "nas.host must be set when NAS storage is enabled" $nas.host }}
+{{- $mountOptions := required "nas.mountOptions must be set when NAS storage is enabled" $nas.mountOptions }}
 {{- range $nas.shares }}
 ---
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: {{ required "nas.shares[].storageClassName must be set" .storageClassName | quote }}
+  name: {{ required "nas.storageClassName or nas.shares[].storageClassName must be set" (default $nas.storageClassName .storageClassName) | quote }}
 provisioner: smb.csi.k8s.io
 parameters:
   source: {{ printf "//%s/%s" $host (required "nas.shares[].share must be set" .share) | quote }}
@@ -18,6 +19,6 @@ parameters:
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
 mountOptions:
-  {{- toYaml $nas.mountOptions | nindent 2 }}
+  {{- toYaml $mountOptions | nindent 2 }}
 {{- end }}
 {{- end }}
