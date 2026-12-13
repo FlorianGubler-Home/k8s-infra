@@ -1,1 +1,3 @@
 host: grafana.dev.local.floriangubler.ch
+sso:
+  application: grafana-dev

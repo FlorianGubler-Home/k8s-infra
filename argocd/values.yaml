@@ -3,4 +3,6 @@ serviceName: argocd-server
 servicePort: 443
 certificateName: argocd-certificate
 clusterIssuerName: letsencrypt-cluster-issuer
-
+sso:
+  enabled: false
+  authentikHost: authentik.local.floriangubler.ch

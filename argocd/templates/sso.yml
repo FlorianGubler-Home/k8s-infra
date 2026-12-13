@@ -1,0 +1,39 @@
+{{- if .Values.sso.enabled }}
+{{- $app := required "sso.application is required" .Values.sso.application }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+  labels:
+    app.kubernetes.io/name: argocd-cm
+    app.kubernetes.io/part-of: argocd
+data:
+  admin.enabled: "true"
+  url: {{ printf "https://%s" .Values.host | quote }}
+  oidc.config: |
+    name: Authentik
+    issuer: https://{{ .Values.sso.authentikHost }}/application/o/{{ $app }}/
+    clientID: flohome-{{ $app }}
+    clientSecret: $authentik-oidc:clientSecret
+    requestedScopes: ["openid", "profile", "email"]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+  labels:
+    app.kubernetes.io/name: argocd-rbac-cm
+    app.kubernetes.io/part-of: argocd
+data:
+  policy.default: role:authenticated
+  scopes: '[groups]'
+  policy.csv: |
+    g, {{ $app }}-admin, role:admin
+    g, {{ $app }}-viewer, role:readonly
+{{- end }}

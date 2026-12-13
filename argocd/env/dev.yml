@@ -1,1 +1,3 @@
 host: argocd.dev.local.floriangubler.ch
+sso:
+  application: argocd-dev

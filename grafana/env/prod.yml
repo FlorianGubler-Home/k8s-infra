@@ -1,1 +1,3 @@
 host: grafana.local.floriangubler.ch
+sso:
+  application: grafana-prod

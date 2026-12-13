@@ -50,6 +50,40 @@ spec:
               value: "false"
             - name: GF_PLUGINS_PREINSTALL_DISABLED
               value: "true"
+            {{- if .Values.sso.enabled }}
+            {{- $app := required "sso.application is required" .Values.sso.application }}
+            - name: GF_SERVER_ROOT_URL
+              value: {{ printf "https://%s" .Values.host | quote }}
+            - name: GF_AUTH_GENERIC_OAUTH_ENABLED
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_NAME
+              value: Authentik
+            - name: GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_ID
+              value: {{ printf "flohome-%s" $app | quote }}
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-oidc
+                  key: clientSecret
+            - name: GF_AUTH_GENERIC_OAUTH_SCOPES
+              value: "openid profile email"
+            - name: GF_AUTH_GENERIC_OAUTH_AUTH_URL
+              value: {{ printf "https://%s/application/o/authorize/" .Values.sso.authentikHost | quote }}
+            - name: GF_AUTH_GENERIC_OAUTH_TOKEN_URL
+              value: {{ printf "https://%s/application/o/token/" .Values.sso.authentikHost | quote }}
+            - name: GF_AUTH_GENERIC_OAUTH_API_URL
+              value: {{ printf "https://%s/application/o/userinfo/" .Values.sso.authentikHost | quote }}
+            - name: GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH
+              value: {{ printf "contains(groups[*], '%s-admin') && 'Admin' || contains(groups[*], '%s-viewer') && 'Viewer'" $app $app | quote }}
+            - name: GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_STRICT
+              value: "true"
+            - name: GF_AUTH_OAUTH_AUTO_LOGIN
+              value: "false"
+            - name: GF_AUTH_BASIC_ENABLED
+              value: "true"
+            {{- end }}
           readinessProbe:
             failureThreshold: 3
             httpGet:

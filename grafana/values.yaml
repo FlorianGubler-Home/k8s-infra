@@ -1,0 +1,3 @@
+sso:
+  enabled: false
+  authentikHost: authentik.local.floriangubler.ch
