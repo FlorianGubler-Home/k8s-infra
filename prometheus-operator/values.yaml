@@ -50,7 +50,18 @@ kube-prometheus-stack:
       selfMonitor: true
     tls:
       enabled: false
+  kube-state-metrics:
+    prometheus:
+      monitor:
+        selectorOverride:
+          app.kubernetes.io/name: kube-state-metrics
+          release: prometheus-operator
   prometheus-node-exporter:
+    prometheus:
+      monitor:
+        selectorOverride:
+          app.kubernetes.io/name: prometheus-node-exporter
+          release: prometheus-operator
     tolerations:
       - operator: Exists
         effect: NoSchedule
