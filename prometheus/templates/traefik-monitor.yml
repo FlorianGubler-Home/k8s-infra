@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: traefik
+spec:
+  namespaceSelector:
+    matchNames:
+      - {{ .Values.traefik.namespace | quote }}
+  selector:
+    matchLabels:
+      app: traefik
+      monitoring: metrics
+  endpoints:
+    - port: metrics
+      interval: {{ .Values.scrapeInterval }}
+      honorLabels: true
+      {{- with .Values.traefik.namespaceMappings }}
+      metricRelabelings:
+        {{- range . }}
+        - sourceLabels: [service]
+          regex: {{ .serviceRegex | quote }}
+          targetLabel: application_namespace
+          replacement: {{ .namespace | quote }}
+        {{- end }}
+      {{- end }}

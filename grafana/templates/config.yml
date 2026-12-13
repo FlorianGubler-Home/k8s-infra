@@ -24,6 +24,8 @@ spec:
       app: grafana
   template:
     metadata:
+      annotations:
+        checksum/provisioning: {{ include (print $.Template.BasePath "/provisioning.yml") . | sha256sum }}
       labels:
         app: grafana
     spec:
@@ -42,6 +44,8 @@ spec:
               name: http-grafana
               protocol: TCP
           env:
+            - name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH
+              value: /var/lib/grafana/dashboards/overview.json
             - name: GF_ANALYTICS_CHECK_FOR_UPDATES
               value: "false"
             - name: GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES
@@ -107,9 +111,27 @@ spec:
               cpu: 250m
               memory: 750Mi
           volumeMounts:
+            - mountPath: /etc/grafana/provisioning/datasources
+              name: grafana-provisioning
+              readOnly: true
+            - mountPath: /etc/grafana/provisioning/dashboards
+              name: grafana-dashboard-provider
+              readOnly: true
+            - mountPath: /var/lib/grafana/dashboards
+              name: grafana-dashboards
+              readOnly: true
             - mountPath: /var/lib/grafana
               name: grafana-storage
       volumes:
+        - name: grafana-provisioning
+          configMap:
+            name: grafana-datasources
+        - name: grafana-dashboard-provider
+          configMap:
+            name: grafana-dashboard-provider
+        - name: grafana-dashboards
+          configMap:
+            name: grafana-dashboards
         - name: grafana-storage
           persistentVolumeClaim:
             claimName: grafana-pvc

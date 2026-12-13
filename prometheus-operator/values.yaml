@@ -3,7 +3,15 @@ kube-prometheus-stack:
   crds:
     enabled: true
   defaultRules:
-    create: false
+    create: true
+    rules:
+      alertmanager: false
+      etcd: false
+      kubeControllerManager: false
+      kubeProxy: false
+      kubeSchedulerAlerting: false
+      kubeSchedulerRecording: false
+      windows: false
   alertmanager:
     enabled: false
   grafana:
@@ -11,19 +19,22 @@ kube-prometheus-stack:
   prometheus:
     enabled: false
   kubeStateMetrics:
-    enabled: false
+    enabled: true
   nodeExporter:
-    enabled: false
+    enabled: true
   kubernetesServiceMonitors:
-    enabled: false
+    enabled: true
   kubeApiServer:
-    enabled: false
+    enabled: true
   kubelet:
-    enabled: false
+    enabled: true
+    serviceMonitor:
+      interval: 60s
+      cAdvisorInterval: 60s
   kubeControllerManager:
     enabled: false
   coreDns:
-    enabled: false
+    enabled: true
   kubeDns:
     enabled: false
   kubeEtcd:
@@ -36,6 +47,10 @@ kube-prometheus-stack:
     admissionWebhooks:
       enabled: false
     serviceMonitor:
-      selfMonitor: false
+      selfMonitor: true
     tls:
       enabled: false
+  prometheus-node-exporter:
+    tolerations:
+      - operator: Exists
+        effect: NoSchedule

@@ -1,0 +1,38 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: kubernetes-dashboards
+spec:
+  groups:
+    - name: kubernetes-dashboards
+      rules:
+        - record: flohome:pod_workload:info
+          expr: max by (namespace, pod, workload, workload_type) (namespace_workload_pod:kube_pod_owner:relabel{workload!=""})
+        - record: flohome:pod_workload:info
+          labels:
+            workload_type: pod
+          expr: |
+            label_replace(
+              max by (namespace, pod) (kube_pod_info)
+              unless on (namespace, pod) namespace_workload_pod:kube_pod_owner:relabel{workload!=""},
+              "workload", "$1", "pod", "(.+)"
+            )
+        - record: flohome:namespace_cpu:rate5m
+          expr: sum by (namespace) (rate(container_cpu_usage_seconds_total{job="kubelet", metrics_path="/metrics/cadvisor", container!="", container!="POD", namespace!=""}[5m]))
+        - record: flohome:namespace_memory:bytes
+          expr: sum by (namespace) (container_memory_working_set_bytes{job="kubelet", metrics_path="/metrics/cadvisor", container!="", container!="POD", namespace!=""})
+        - record: flohome:traefik_service_requests:rate5m
+          expr: sum by (application_namespace, service) (rate(traefik_service_requests_total[5m]))
+        - record: flohome:traefik_service_5xx:ratio5m
+          expr: |
+            (
+              sum by (application_namespace, service) (rate(traefik_service_requests_total{code=~"5.."}[5m]))
+              or on (application_namespace, service) (0 * flohome:traefik_service_requests:rate5m)
+            ) / (flohome:traefik_service_requests:rate5m > 0)
+        - alert: TraefikServiceHighErrorRate
+          expr: flohome:traefik_service_5xx:ratio5m > 0.05 and on (application_namespace, service) flohome:traefik_service_requests:rate5m > 0.1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Traefik service has sustained HTTP 5xx errors

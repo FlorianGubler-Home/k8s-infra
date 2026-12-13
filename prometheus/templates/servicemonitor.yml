@@ -6,8 +6,8 @@ metadata:
   name: prometheus
 spec:
   endpoints:
-    - interval: 30s
-      targetPort: 9090
+    - interval: {{ .Values.scrapeInterval }}
+      port: http-web
       path: /metrics
   namespaceSelector:
     any: true

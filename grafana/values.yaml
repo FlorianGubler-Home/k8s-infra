@@ -1,3 +1,6 @@
 sso:
   enabled: true
   authentikHost: authentik.local.floriangubler.ch
+prometheus:
+  url: http://prometheus-operated.prometheus.svc:9090
+  scrapeInterval: 60s

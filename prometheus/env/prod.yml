@@ -1,1 +1,5 @@
 host: prometheus.local.floriangubler.ch
+retention: 15d
+retentionSize: 1200MB
+storage:
+  size: 2G

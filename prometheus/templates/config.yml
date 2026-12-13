@@ -12,9 +12,13 @@ rules:
     resources:
       - nodes
       - nodes/metrics
+      - nodes/proxy
       - services
       - endpoints
       - pods
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
     verbs: ["get", "list", "watch"]
   - apiGroups: [""]
     resources:
@@ -46,8 +50,46 @@ kind: Prometheus
 metadata:
   name: prometheus
 spec:
+  replicas: 1
+  version: {{ .Values.version | quote }}
   serviceAccountName: prometheus
   serviceMonitorSelector: {}
-  resources:
-    requests:
-      memory: 400Mi
+  serviceMonitorNamespaceSelector: {}
+  podMonitorSelector: {}
+  podMonitorNamespaceSelector: {}
+  ruleSelector: {}
+  ruleNamespaceSelector: {}
+  scrapeInterval: {{ .Values.scrapeInterval }}
+  evaluationInterval: {{ .Values.evaluationInterval }}
+  retention: {{ .Values.retention }}
+  retentionSize: {{ .Values.retentionSize }}
+  walCompression: true
+  initContainers:
+    - name: verify-nas-quota
+      image: {{ printf "quay.io/prometheus/prometheus:%s" .Values.version | quote }}
+      command:
+        - /bin/sh
+        - -ec
+        - |
+          if [ "$NAS_QUOTA_VERIFIED" != "true" ]; then
+            echo "Prometheus ingestion blocked: enforce and verify the NAS quota, then set storage.quotaVerified=true in this environment's GitOps values." >&2
+            exit 1
+          fi
+      env:
+        - name: NAS_QUOTA_VERIFIED
+          value: {{ .Values.storage.quotaVerified | quote }}
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: OnRootMismatch
+  resources: {{ toYaml .Values.resources | nindent 4 }}
+  storage:
+    volumeClaimTemplate:
+      spec:
+        storageClassName: {{ .Values.storage.storageClassName | quote }}
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: {{ .Values.storage.size | quote }}

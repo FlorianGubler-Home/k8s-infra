@@ -24,6 +24,11 @@ spec:
             - --api
             - --api.insecure
             - --accesslog=true
+            - --entrypoints.metrics.address=:9100
+            - --metrics.prometheus=true
+            - --metrics.prometheus.entrypoint=metrics
+            - --metrics.prometheus.addserviceslabels=true
+            - --metrics.prometheus.addentrypointslabels=true
             - --entrypoints.web.address=:80
             - --entrypoints.websecure.address=:443
             - --entrypoints.tcpep.address=:8000
@@ -31,6 +36,8 @@ spec:
             - --providers.kubernetescrd
             - --providers.kubernetescrd.allowCrossNamespace=true
           ports:
+            - name: metrics
+              containerPort: 9100
             - name: web
               containerPort: 80
             - name: websecure

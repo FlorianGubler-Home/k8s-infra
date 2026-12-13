@@ -1,1 +1,26 @@
 host: prometheus.local.floriangubler.ch
+version: v3.2.1
+scrapeInterval: 60s
+evaluationInterval: 60s
+retention: 15d
+retentionSize: 1200MB
+storage:
+  storageClassName: nas-smb
+  size: 2G
+  quotaVerified: false
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
+traefik:
+  namespace: traefik
+  # Match full route identities, not ambiguous namespace-name prefixes.
+  namespaceMappings:
+    - namespace: argocd
+      serviceRegex: 'argocd-argocd-ingress-route-https-[a-z0-9]+@kubernetescrd'
+    - namespace: grafana
+      serviceRegex: 'grafana-grafana-ingress-route-https-[a-z0-9]+@kubernetescrd'
+    - namespace: prometheus
+      serviceRegex: 'prometheus-prometheus-ingress-route-https-[a-z0-9]+@kubernetescrd'
