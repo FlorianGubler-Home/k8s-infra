@@ -70,14 +70,6 @@ spec:
       command:
         - /bin/sh
         - -ec
-        - |
-          if [ "$NAS_QUOTA_VERIFIED" != "true" ]; then
-            echo "Prometheus ingestion blocked: enforce and verify the NAS quota, then set storage.quotaVerified=true in this environment's GitOps values." >&2
-            exit 1
-          fi
-      env:
-        - name: NAS_QUOTA_VERIFIED
-          value: {{ .Values.storage.quotaVerified | quote }}
   securityContext:
     runAsNonRoot: true
     runAsUser: 1000

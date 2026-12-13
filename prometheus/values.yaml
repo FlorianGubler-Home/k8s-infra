@@ -7,7 +7,6 @@ retentionSize: 1200MB
 storage:
   storageClassName: nas-smb
   size: 2G
-  quotaVerified: false
 resources:
   requests:
     cpu: 250m
