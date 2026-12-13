@@ -64,12 +64,6 @@ spec:
   retention: {{ .Values.retention }}
   retentionSize: {{ .Values.retentionSize }}
   walCompression: true
-  initContainers:
-    - name: verify-nas-quota
-      image: {{ printf "quay.io/prometheus/prometheus:%s" .Values.version | quote }}
-      command:
-        - /bin/sh
-        - -ec
   securityContext:
     runAsNonRoot: true
     runAsUser: 1000
